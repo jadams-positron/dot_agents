@@ -52,6 +52,7 @@ over with `cutover-strangler-runbook`.
 | [`decide`](skills/decide/SKILL.md) | Walk the user through every open decision, or those on a given topic, one at a time. |
 | [`distill`](skills/distill/SKILL.md) | Simplify through one proportionate pass by default, capped at three. |
 | [`document-research`](skills/document-research/SKILL.md) | Create or update a research document in the "Reliability & Orchestration Research" Notion database — an investigation, evaluation, spike, or benchmark rendered as a well-structured, well-cited row following the teamspace's schema and conventions. |
+| [`done`](skills/done/SKILL.md) | Audit whether the session is really done: report accomplished and remaining work, hand off the rest, or verify safe cleanup. |
 | [`file-issue`](skills/file-issue/SKILL.md) | File GitHub issues against `positron-ai` repos and add each to an org-level GitHub Project in a single workflow. |
 | [`investigate-performance`](skills/investigate-performance/SKILL.md) | Turn a vague performance concern into a rigorous benchmark, profiling, race, and fuzz investigation with reproducible evidence. |
 | [`pr-description`](skills/pr-description/SKILL.md) | Draft, validate, create, or refresh evidence-backed PR descriptions. Every draft ends with a `pr-hygiene` and `distill` pass for a plain body of about 150–250 words; outward writes carry the review evidence their risk tier requires. |
