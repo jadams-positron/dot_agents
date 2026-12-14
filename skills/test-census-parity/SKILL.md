@@ -20,8 +20,8 @@ Refactor, migration, and port branches routinely claim "behavior unchanged" whil
 
 - Before merging any refactor/migration/port branch that asserts behavior is unchanged; when asked "did we drop or skip any tests?", "is coverage the same?", "is this really behavior-preserving?".
 - As the test-surface gate invoked by `migration-plan-and-discipline`. Pair it with `semantic-delta-catalog` (source→target behavioral deltas) and `differential-golden-harness` (old-vs-new output diffing) for full migration coverage — this skill answers "are the same tests still here and still real?", not "do the two implementations agree?".
-- When the census finds a genuinely dropped or gutted test, hand the repair to `fix-all` (it restores/re-expresses the test upstream). This skill only *detects*; it does not lower the bar.
-- NOT for greenfield or net-new-feature branches — there is no base surface to preserve, so use `fix-all` to author tests for new code. NOT a qualitative review (`agent-pr-review`, `review-pr`); those judge quality, this one counts. NOT an output-equivalence check (`differential-golden-harness`).
+- When the census finds a genuinely dropped or gutted test, return it to the root orchestrator to restore or re-express the test upstream. This skill only *detects*; it does not lower the bar.
+- NOT for greenfield or net-new-feature branches — there is no base surface to preserve, so author tests for new code directly. NOT a qualitative review (`agent-pr-review`); those judge quality, this one counts. NOT an output-equivalence check (`differential-golden-harness`).
 
 ## Workflow
 
@@ -58,7 +58,7 @@ PASS only when the removed-set is empty after `PARITY-ALLOW` subtraction, no new
 
 ## Report
 
-Emit a compact report: the two refs; test-name counts (base / HEAD / removed / added / renamed-matched); the removed-without-allow list (the blocking findings); new-weakening markers with file:line; the per-package assertion and coverage deltas; and every `PARITY-ALLOW` with its reason. Close with the gate verdict. Hand blocking findings to `fix-all` for repair.
+Emit a compact report: the two refs; test-name counts (base / HEAD / removed / added / renamed-matched); the removed-without-allow list (the blocking findings); new-weakening markers with file:line; the per-package assertion and coverage deltas; and every `PARITY-ALLOW` with its reason. Close with the gate verdict. Return blocking findings to the root orchestrator for repair.
 
 ## References
 

@@ -1,6 +1,6 @@
 ---
 name: distill
-description: Simplify code or prose through one proportionate verified pass by default, with up to three passes while concrete safe reductions remain. Use for explicit requests to distill, simplify, tighten, shorten, or remove redundancy without losing substance.
+description: Simplify code or prose to its simplest complete form while preserving meaning and behavior. Use for explicit requests to distill, simplify, tighten, shorten, or remove redundancy without losing substance.
 ---
 
 # Distill
@@ -33,39 +33,18 @@ Before editing:
 4. Inspect enough surrounding context to avoid making a locally concise change that increases system-wide confusion.
 5. Do not invent missing facts or silently resolve ambiguity. Preserve or surface uncertainty.
 
-## Use Proportionate Passes
+## Edit
 
-Perform one `inspect -> edit -> verify` pass by default. Continue only for concrete material reductions and stop after three passes unless explicitly extended.
+Edit toward the simplest complete form:
 
-### Pass 1: Distill Substance and Structure
-
-- Remove dead, irrelevant, repeated, stale, and speculative material.
-- Organize around the primary purpose, decision, action, or execution path.
-- Merge duplicated ideas and separate unrelated concerns.
-- Prefer the smallest structure that makes the whole artifact easy to navigate.
+- Remove dead, irrelevant, repeated, stale, and speculative material. Merge duplicated ideas and separate unrelated concerns.
+- Organize around the primary purpose, decision, action, or execution path, using the smallest structure that keeps the whole easy to navigate.
+- Reduce nesting, indirection, coupling, unnecessary abstraction, jargon, hedging, and ornamental phrasing. Make control flow, ownership, causality, and dependencies obvious.
+- Strengthen names, verbs, interfaces, topic sentences, and transitions. Replace explanation with clearer structure where possible.
+- Make every remaining word, line, branch, parameter, section, and dependency justify itself. Prefer information density over blunt truncation, and avoid clever compression that moves work from the author to the reader.
 - Preserve required context even when it is not brief.
 
-Verify the result against the preservation contract and original artifact.
-
-### Pass 2: Simplify Relationships and Expression
-
-- Reduce nesting, indirection, coupling, unnecessary abstraction, jargon, hedging, and ornamental phrasing.
-- Make control flow, ownership, causality, and dependencies obvious.
-- Strengthen names, verbs, interfaces, topic sentences, and transitions.
-- Replace explanation with clearer structure where possible.
-- Avoid clever compression that transfers work from the author to the reader.
-
-Verify meaning or behavior again. For code, run the narrowest useful formatter and tests after the pass.
-
-### Pass 3: Compress and Challenge
-
-- Make every remaining word, line, branch, parameter, comment, section, and dependency justify itself.
-- Delete residue, combine equivalent statements, and shorten indirect constructions.
-- Remove comments that only restate clear code; retain comments that carry contracts, rationale, constraints, or warnings.
-- Prefer information density over blunt truncation.
-- Compare the final artifact with both the original and the preservation contract.
-
-Run proportionate verification. Stop unless another material reduction is concrete and the three-pass cap remains.
+Before returning, check the result against the preservation contract and the original. For code, run the narrowest useful formatter and tests.
 
 ## Apply Artifact-Specific Rules
 
@@ -110,4 +89,4 @@ also read [references/runbooks.md](references/runbooks.md).
 
 Stop when another deletion would reduce correctness, necessary context, clarity, usability, or maintainability. Do not chase a word-count or line-count target unless the user supplied one.
 
-Return the final artifact in the requested form. Do not narrate the three passes unless the user asks. Briefly report verification, unresolved ambiguity, or a material preservation risk when one exists.
+Return the final artifact in the requested form. Do not narrate the process unless the user asks. Briefly report verification, unresolved ambiguity, or a material preservation risk when one exists.

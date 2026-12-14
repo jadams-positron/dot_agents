@@ -16,7 +16,7 @@ Protect:
 - Security and performance properties.
 - Generated-code boundaries and test coverage.
 
-## Pass 1: Simplify Structure
+## Structure
 
 - Prefer core language constructs, then the standard library, before adding helpers or dependencies.
 - Remove premature interfaces, factories, wrappers, utility packages, and extension points.
@@ -27,7 +27,7 @@ Protect:
 - Do not create an abstraction solely to eliminate a small amount of clear duplication.
 - Treat reflection, `unsafe`, cgo, and hidden initialization as complexity that requires concrete justification.
 
-## Pass 2: Simplify Control Flow
+## Control Flow
 
 - Keep the successful path minimally indented. Handle an error and return or continue before proceeding.
 - Handle every error deliberately. Return useful context without breaking error identity.
@@ -38,7 +38,7 @@ Protect:
 - Keep context in function parameters rather than storing it in structs except where an external interface requires otherwise.
 - Prefer straightforward loops and branches over dense functional, reflective, or generic machinery.
 
-## Pass 3: Tighten Names and Documentation
+## Names and Documentation
 
 - Run `gofmt`; use the repository's import formatter when configured.
 - Use `MixedCaps` or `mixedCaps` and canonical initialisms such as `ID`, `HTTP`, and `URL`.

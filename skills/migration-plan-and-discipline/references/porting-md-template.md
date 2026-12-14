@@ -2,7 +2,7 @@
 
 Copy this file to `PORTING.md` at the migration root. It is the single source of
 truth for how every source idiom becomes a target idiom. Every executor (human or
-`fix-all` subagent) follows it; deviations are review blockers, not judgment calls.
+subagent) follows it; deviations are review blockers, not judgment calls.
 
 Rule of the guide: **one row per recurring idiom, exactly ONE worked before/after
 example per row.** More than one example per row means the row is really two rows.
