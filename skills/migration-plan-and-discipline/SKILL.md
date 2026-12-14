@@ -8,7 +8,7 @@ description: >-
   through checkpointed staged gates — all-translated, compile/type-clean, smoke,
   full CI, then parity. Triggers on "port X to Y", "migrate this package/service
   to <language/framework>", "convert every handler/model/repo to the new pattern",
-  "rewrite this in Go/Rust/TypeScript". Delegates mechanical execution to `fix-all`,
+  "rewrite this in Go/Rust/TypeScript". Delegates mechanical execution to subagents,
   per-unit review to `agent-pr-review`, wires parity gates to `semantic-delta-catalog`,
   `test-census-parity`, and `differential-golden-harness`, and hands the live
   cutover to `cutover-strangler-runbook`.
@@ -25,7 +25,7 @@ The hub for the plan-and-execute phase of a large mechanical migration. It exist
 - After a GO decision (`migration-worthiness-memo`) on "port X to Y", "migrate this service to <framework>", "rewrite this package in <language>", "convert every handler/model to the new pattern".
 - When the change is **mechanical and repetitive across many units** — the value is consistency, not creativity.
 - **Not** when there is no explicit go decision yet → run `migration-worthiness-memo` first.
-- **Not** for a single in-language refactor of one file → just do it (optionally `fix-all`).
+- **Not** for a single in-language refactor of one file → just do it.
 - **Not** for shifting live traffic onto the new implementation → that is `cutover-strangler-runbook`.
 
 ## Workflow
@@ -38,7 +38,7 @@ The hub for the plan-and-execute phase of a large mechanical migration. It exist
 
 4. **Mandate structure-preserving translation.** One source file → one target file, **same declaration order, same names**. Idiomatic cleanup, dedup, re-layering, and unsafe/`any`-reduction are **banned** from the port and deferred to a separate, labeled follow-up (see `references/staged-gates.md`). This is what keeps the diff readable and `git bisect` meaningful. State this rule verbatim to every executor.
 
-5. **Delegate execution and review.** Fan the units out with `fix-all` (parallel subagents in `git worktree`s, one test per changed unit). Route each translated unit through `agent-pr-review` for per-unit adversarial review before it counts as done. Pass PORTING.md + the ledger into every delegated task so subagents share the conventions.
+5. **Delegate execution and review.** Fan the units out to parallel subagents in `git worktree`s, one test per changed unit. Route each translated unit through `agent-pr-review` for per-unit adversarial review before it counts as done. Pass PORTING.md + the ledger into every delegated task so subagents share the conventions.
 
 6. **Converge through staged gates** (details + commands in `references/staged-gates.md`). Each gate is a checkpoint tag; do not open the next until the current is green:
    `gate-translated` (every unit exists) → `gate-compile` (compile/type errors driven to zero, **batched by error class**) → `gate-smoke` (one end-to-end path) → `gate-ci` (full suite green) → `gate-parity`. Wire the parity gate to `semantic-delta-catalog` (behavioral deltas burned down), `test-census-parity` (no test surface dropped), and `differential-golden-harness` (old vs new outputs match over a corpus).

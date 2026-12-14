@@ -1,20 +1,20 @@
 ---
 name: change-control
 description: >-
-  Use when planning or implementing code changes, classifying findings,
-  coordinating root and leaf work, or deciding whether additional files,
-  a larger diff, or further repairs require user approval.
+  Use when a workflow (work-issue, work-gh-issues, wiggum) coordinates root
+  and leaf work, or when deciding whether a scope change, extra files, or a
+  larger diff needs user approval.
 ---
 
 # Change Control
 
 Optimize in this order: smallest correct diff; risk-proportionate rigor; one authoritative gate per concern; stable user-authorized scope; one root orchestrator with leaf children; stable-candidate review; blocking/coupled finding repair; focused then final tests; human control over actual scope changes; cost evidence.
 
-Correctness, repository safety rules, and acceptance criteria remain hard floors. Never skip a required check to fit an estimate.
+Correctness, repository safety rules, and acceptance criteria remain hard floors. Never skip a required check to fit an estimate. Never weaken, skip, delete, or xfail tests, or hardcode outputs, to make a check pass.
 
 ## Scope and estimates
 
-Before editing, record acceptance criteria, explicit exclusions and user limits, authorized repositories, safety invariants, base/head, expected files, generated artifacts, risk tier, authoritative gates, root orchestrator, and delegated leaves.
+For medium- and high-risk work, record before editing: acceptance criteria, explicit exclusions and user limits, authorized repositories, safety invariants, base/head, expected files, generated artifacts, risk tier, authoritative gates, root orchestrator, and delegated leaves.
 
 File lists, approximate hand-written diff sizes, and repair/retry counts are planning information, not approval gates. Do not invent hard caps or turn estimates into permission limits in a goal, plan, or handoff. Continue necessary implementation, coupled fixes, and verification within the authorized objective without asking permission merely because more lines, files, tests, or repair rounds are needed. Update estimates as understanding improves.
 
@@ -57,4 +57,4 @@ Run focused tests while editing. Freeze before broad review. After repair, rerun
 
 ## Report
 
-Report expected and actual surface with reasons for material differences, risk, repair rounds, review and subagent counts, focused and full gates, finding dispositions, explicit user limits, and genuine blockers.
+Report expected and actual surface with reasons for material differences, risk, repair rounds, focused and full gates, finding dispositions, explicit user limits, and genuine blockers.

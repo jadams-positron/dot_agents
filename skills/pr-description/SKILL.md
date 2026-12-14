@@ -1,15 +1,18 @@
 ---
 name: pr-description
-description: Draft, refresh, or validate a PR description from a frozen diff and observed evidence, ending every draft with a pr-hygiene and distill pass so the body is plain and short. Operate as a leaf when called by another workflow, consuming its review packet without repairing code or restarting gates. Standalone outward writes perform at most one risk-required review.
+description: Draft, refresh, or validate a PR description, or write and tidy PR comments, from a frozen diff and observed evidence. Use when creating or updating a PR body, posting PR status or test comments, or tidying a PR before review. Operate as a leaf when called by another workflow, consuming its review packet without repairing code or restarting gates.
 ---
 
 # PR Description
 
-Use this skill as the single source of truth for pull-request body authoring. It
-supports both pre-create descriptions built from a local branch and refreshes of
-an existing PR. Draft or perform the outward edit according to the authorization
-already granted by the user or calling workflow. Every draft ends with the
-[plain-language pass](#finish-with-the-plain-language-pass).
+Use this skill as the single source of truth for pull-request bodies and PR
+comments. It supports both pre-create descriptions built from a local branch and
+refreshes of an existing PR. Draft or perform the outward edit according to the
+authorization already granted by the user or calling workflow.
+
+A reviewer reads a PR to decide whether its change is right. Give them the
+reason first, then only what they need to judge it. The PR shows the state of
+the change now, not the story of how it got there.
 
 ## Build the evidence set
 
@@ -30,12 +33,12 @@ already granted by the user or calling workflow. Every draft ends with the
 
 ## Stay a leaf and consume review evidence
 
-Drafting text locally requires no review gate. For an outward write, consume the root workflow's frozen target, risk tier, checks, and review packet. Low-risk work needs no independent review unless repository policy requires one. Medium- and high-risk work must carry the review evidence required by `change-control`; when that includes canonical `abstraction-review` evidence, require an `ALIGNED` packet whose declared, echoed, and recomputed target matches.
-3. If caller evidence is absent or stale, return the mismatch; do not dispatch a reviewer when operating as a leaf.
-   A standalone invocation may dispatch at most one risk-required reviewer with fresh context. If it fails or requests repair, stop.
-4. If the report is incomplete, contaminated, or not passing, stop and return it to the root. Never repair code or restart caller gates.
-5. Perform the canonical pre-use check immediately before the outward write.
-   On mismatch, stop. After writing, report a target race rather than recursively refreshing.
+Drafting text locally requires no review gate. For an outward write:
+
+1. Consume the root workflow's frozen target, risk tier, checks, and review packet. Low-risk work needs no independent review unless repository policy requires one. Medium- and high-risk work carries the review evidence required by `change-control`; when that includes canonical `abstraction-review` evidence, require an `ALIGNED` packet whose declared, echoed, and recomputed target matches.
+2. If caller evidence is absent or stale, return the mismatch; do not dispatch a reviewer when operating as a leaf. A standalone invocation may dispatch one risk-required reviewer with fresh context. If it fails or requests repair, stop.
+3. If the report is incomplete, contaminated, or not passing, stop and return it to the root. Never repair code or restart caller gates.
+4. Perform the canonical pre-use check immediately before the outward write. On mismatch, stop. After writing, report a target race rather than recursively refreshing.
 
 Create new PRs as drafts. This skill never marks them ready; the calling
 workflow may do that only after its remaining review, CI, and repair gates.
@@ -67,6 +70,10 @@ Write in the reader's words, not the workflow's. Caller packets carry labels the
 reader never saw: phase or PR-slot labels (E1), finding IDs (R1, M12), round
 names (fixes-3), and reviewer jargon (oracle, stand-in). Say what each one means,
 or leave it out.
+
+- Link instead of repeating what a linked ADR, issue, plan, or doc already says.
+- Make it self-contained: link every referenced issue, PR, ADR, doc, and run. Never cite local files, chats, private notes, or unlinked plans.
+- Rewrite, do not append. When the change moves on, rewrite the body to match; no "Update:" or "Edit:" sections and no struck-through superseded text.
 
 Do not hard-wrap prose: GitHub renders each single newline in a PR body as a line
 break, so write each paragraph and list item as one line.
@@ -140,23 +147,31 @@ The issue-closing and stack trailers remain last in the agent-authored content;
 the preserved Bugbot block follows them because Bugbot owns that appended
 content.
 
-## Finish with the plain-language pass
+## Comments
 
-End every draft with this pass, in standalone and leaf mode, before the body is
-validated, returned, or published:
+- Keep one current comment per kind. For output that changes with the PR (a plan, a benchmark, a status summary), edit one comment when the head changes and say which head it reflects.
+- When a newer comment of yours supersedes an older one, delete the older one. Never delete or edit another person's comment, a review, or a bot's comment.
+- Reply to a review comment in its thread. Leave the thread open; the reviewer resolves it. Do not post a top-level summary of the replies.
+- Move anything a future reader needs into the description or a decision record, then delete the comment.
 
-1. Load the `pr-hygiene` skill and apply its description rules and its "Check
-   before posting" list.
-2. Load the `distill` skill and run it over the body. Its preservation contract
-   is the evidence set: every claim, command, result, link, and trailer survives.
-   Leave a preserved Bugbot block untouched.
-3. Check the result against [Write the body](#write-the-body): why first without
-   a heading, outcomes rather than mechanics, no internal shorthand, no
-   hard-wrapped prose, one line per open item, three to five Testing lines, and
-   about 150–250 words.
+Label a PR when it is created (check `gh label list`). Keep a changelog entry to one line that points to docs.
 
-If either skill is unavailable, apply the rules in this file and say so. The pass
-rewrites prose only; it never repairs code, adds claims, or restarts caller gates.
+## Check before posting
+
+Read the body as a reviewer who has not seen the work, and fix anything that fails:
+
+- The first paragraph says why, with no heading above it.
+- `What changes:` lists outcomes, not files or functions.
+- No section could be a link instead.
+- About 150–250 words, not counting code blocks, transcripts, trailers, or a preserved Bugbot block.
+- No label the reader never saw, and every new term is explained.
+- No hard-wrapped paragraph or list item.
+- Nothing stale, struck through, or marked "update".
+- Each open item is really open, on one line with its reason.
+- `## Testing` has three to five lines of exact commands or runs.
+- No comment repeats or contradicts the description.
+
+This check rewrites prose only; it never repairs code, adds claims, or restarts caller gates.
 
 ## Publish and verify
 

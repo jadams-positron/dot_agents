@@ -15,7 +15,7 @@ Use **delegated mode** only when an outer workflow names itself as root. Read th
 
 ## Authorization
 
-Standalone invocation authorizes assigning `@me`, setting an unambiguous delivery project to `In Progress`, issue-branch commits, explicit-refspec pushes, a draft PR, ready state, and resolved review threads. It does not authorize merge, invented metadata, another repository, expanded scope, deleted work, or shared-history force pushes.
+Standalone invocation authorizes assigning `@me`, setting an unambiguous delivery project to `In Progress`, issue-branch commits, explicit-refspec pushes, a draft PR, ready state, and in-thread replies to review comments. It does not authorize merge, invented metadata, another repository, expanded scope, deleted work, or shared-history force pushes.
 
 ## 1. Read, claim, and establish scope
 
@@ -45,7 +45,7 @@ Require a clean worktree and record base tip, merge-base, head/tree OIDs, exact 
 - **Medium:** one focused review containing relevant correctness, test, and abstraction lenses.
 - **High:** one combined multi-angle review satisfying required safety and abstraction evidence.
 
-Use `fess` only as a read-only lens when warranted. Do not invoke `fix-all` or `wiggum`. Leaf reviewers return evidence and never repair or dispatch.
+Use `fess` only as a read-only lens when warranted. Do not invoke `wiggum`. Leaf reviewers return evidence and never repair or dispatch.
 
 Validate and classify findings. The root continues fixing blocking and coupled findings until the authorized acceptance criteria and required gates pass, unless a genuine blocker requires user input. After repair, rerun affected checks and only invalidated review concerns. Repeat broad review only after material behavior, architecture, risk, or target change.
 
@@ -65,4 +65,4 @@ Classify before editing. Continue fixing blocking or coupled failures/findings, 
 
 ## 8. Handoff
 
-Verify base ancestry, clean worktree, green latest SHA, and no blocking findings. Preserve the tree during any required history cleanup and use an explicit lease. Mark ready. Report PR/base/SHA, risk, expected versus actual surface, repair rounds, reviews/subagents, gates, dispositions, explicit user limits, genuine blockers, issue hygiene, and open decisions. Never merge.
+Verify base ancestry, clean worktree, green latest SHA, and no blocking findings. Preserve the tree during any required history cleanup and use an explicit lease. Mark ready. Report PR/base/SHA, risk, expected versus actual surface, repair rounds, gates, dispositions, explicit user limits, genuine blockers, issue hygiene, and open decisions. Never merge.

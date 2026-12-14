@@ -103,16 +103,16 @@ Freeze the **normalized NEW** output only after triage confirms every diff vs OL
 
 ## Triage table
 
-Record one row per surviving normalized diff. Regressions go to `fix-all`; intended changes link to a `semantic-delta-catalog` entry.
+Record one row per surviving normalized diff. Regressions go to the root orchestrator; intended changes link to a `semantic-delta-catalog` entry.
 
 | Case id | Channel / field | OLD | NEW | Verdict | Link / action |
 |---------|-----------------|-----|-----|---------|---------------|
 | user-empty | body `.error` | `"missing"` | `"required"` | intended | delta #DELTA-12 |
-| list-50 | body `.items[]` order | sorted | unsorted | regression | fix-all: stabilize sort |
-| big-arg | exit code | `0` | `2` | regression | fix-all: arg parsing |
+| list-50 | body `.items[]` order | sorted | unsorted | regression | fix: stabilize sort |
+| big-arg | exit code | `0` | `2` | regression | fix: arg parsing |
 
 ## Handoffs
 
 - Diffs classified as intended-but-unpinned → `semantic-delta-catalog` (record + pin the delta).
-- Regressions → `fix-all` (fix upstream, add the test).
+- Regressions → root orchestrator (fix upstream, add the test).
 - The `normalize()` built here → hand to `cutover-strangler-runbook` for online shadow-compare (same normalizer, live traffic).

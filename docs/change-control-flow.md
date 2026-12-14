@@ -159,7 +159,6 @@ ROOT ORCHESTRATOR
     |
     +-- fess ---------------------- read once; return findings
     +-- abstraction-review -------- review frozen target; return evidence
-    +-- fix-all ------------------- repair supplied finite set once
     +-- pr-description ------------ draft or validate once
     `-- differential harness ------ compare; return differences
 

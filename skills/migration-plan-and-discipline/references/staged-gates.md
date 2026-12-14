@@ -30,7 +30,7 @@ a population, not a trickle.
 
 Do **not** fix compile/type errors file-by-file top-to-bottom. Collect them all,
 bucket by error class, and fix one class across every file in a batch. This
-produces coherent, reviewable diffs and is exactly the shape `fix-all` parallelizes.
+produces coherent, reviewable diffs and is exactly the shape subagents parallelize.
 
 ```bash
 # collect and cluster: which error classes dominate?
@@ -38,7 +38,7 @@ go build ./... 2>&1 | sed -E 's/^[^:]+:[0-9]+:[0-9]+: //' | sort | uniq -c | sor
 # e.g. "undefined: X" (N), "cannot use ... as ... in argument" (M), "missing return" (K)
 ```
 
-Fix the largest class first (one `fix-all` task per class), re-run the compiler,
+Fix the largest class first (one subagent task per class), re-run the compiler,
 re-cluster, repeat until zero. One commit per error class, message naming the
 class. Tag `gate-compile` only when the build is clean with zero errors.
 

@@ -26,7 +26,7 @@ history, ending in a GO / NO-GO / DEFER recommendation.
 - **Not** for small in-language refactors or dependency bumps — those don't
   need a worthiness memo.
 - On a **GO** verdict, hand off to `migration-plan-and-discipline` (which owns
-  PORTING.md, staged gates, and delegates execution to `fix-all`).
+  PORTING.md, staged gates, and delegated execution).
 
 ## Workflow
 

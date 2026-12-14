@@ -1,11 +1,11 @@
-# Citations — mandatory, specific, clickable
+# Citations — specific and clickable
 
-Every load-bearing claim in a research doc **must** carry a specific, clickable citation.
+Every load-bearing claim in a research doc needs a specific, clickable citation.
 Bare `file:line` strings, channel names, or "per Slack" are not acceptable. Prefer permanent,
 pinned links so a reader lands on the exact evidence months later. Citations may be inline or
 collected in a "Key source references" section at the bottom (or both) — but they must exist.
 
-## GitHub source (file + line) — commit-pinned, always
+## GitHub source (file + line) — commit-pinned
 
 Format:
 

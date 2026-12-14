@@ -115,7 +115,8 @@ class DiscoveryTests(unittest.TestCase):
     def test_worker_prompt_uses_one_bounded_root(self) -> None:
         prompt = worker_prompt("owner/repo", [42], "main")
         self.assertIn("sole root orchestrator", prompt)
-        self.assertIn("two total repair rounds", prompt)
+        self.assertIn("no new hypothesis", prompt)
+        self.assertNotIn("repair rounds", prompt)
         self.assertIn("smallest correct diff", prompt)
         self.assertNotIn("repeat with another fresh", prompt)
 
@@ -123,7 +124,8 @@ class DiscoveryTests(unittest.TestCase):
         prompt = worker_prompt("owner/repo", [42, 43], "main")
         self.assertIn("sole root orchestrator", prompt)
         self.assertIn("work-issue only in delegated mode", prompt)
-        self.assertIn("two total repair rounds", prompt)
+        self.assertIn("no new hypothesis", prompt)
+        self.assertNotIn("repair rounds", prompt)
         self.assertIn("gh stack sync", prompt)
         self.assertNotIn("fix-all workflow", prompt)
 

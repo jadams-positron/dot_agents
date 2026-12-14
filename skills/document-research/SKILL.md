@@ -25,7 +25,7 @@ Do **not** use this skill for MEPs (Model Enhancement Proposals) — by team rul
 ## Required reading before acting
 
 1. `references/research-database.md` — the database IDs, full property schema, property-setting cheatsheet, and the teamspace conventions (question-first titles, no numbered sections, Concluded requirements, the index-row rule).
-2. `references/citations.md` — **mandatory** citation discipline: exact permalink recipes for commit-pinned GitHub source links, PRs/issues, and Slack messages, plus the stale-working-tree line-number trap. Every research doc must cite its sources this way.
+2. `references/citations.md` — citation discipline: exact permalink recipes for commit-pinned GitHub source links, PRs/issues, and Slack messages, plus the stale-working-tree line-number trap. Every research doc must cite its sources this way.
 3. `references/notion-markdown.md` — the Notion-flavored-Markdown gotchas that matter for a research doc (tables as XML, escaping, callouts/columns/code blocks, dates, user mentions).
 4. The **live** Notion spec resource `notion://docs/enhanced-markdown-spec` (read it via the MCP resource interface, not a URL fetcher). The cheatsheet is a summary; the live spec is authoritative and can change.
 
@@ -40,7 +40,7 @@ Decide **create** vs **update**:
 
 Collect the properties the schema needs (see the reference for the full list and allowed values): a question-first **title**, **Type**, **Area**(s), **Status**, the **Question**, and — if the research is finished — a **TL;DR** and an outcome link for **Tracking**. Infer sensible defaults from the findings rather than interrogating the user; ask only for what cannot be inferred.
 
-### 2. Fetch the database first (always)
+### 2. Fetch the database first
 
 Before writing, `fetch` the database to confirm the current data source ID and schema — this self-heals if IDs or options drift from the reference. Note the `data_source_id` (a `collection://…` URL) for the parent.
 
@@ -50,9 +50,9 @@ If setting **Owner**, resolve the person to a Notion user ID with `notion-get-us
 
 ### 4. Write the body
 
-Read the live enhanced-markdown spec, then compose the body in Notion-flavored Markdown. Follow the recommended research-doc skeleton in `references/research-database.md`. Non-negotiables:
+Read the live enhanced-markdown spec, then compose the body in Notion-flavored Markdown. Follow the recommended research-doc skeleton in `references/research-database.md`, and these rules:
 
-- **Cite every load-bearing claim — non-negotiable.** Every quantitative claim, quoted statement, and "the code does X" assertion needs a specific, clickable source: a **commit-pinned** GitHub file+line permalink, a PR/issue/commit link, or a real Slack message permalink. Follow `references/citations.md` exactly — including its warning that a stale local clone yields wrong line numbers, so verify each line at the pinned commit (`git grep -n <anchor> <sha> -- <path>`). Bare `file:line` strings, `#channel` names, or "per Slack" do not count. Inline or a bottom "Key source references" section (or both) is fine; absent is not.
+- **Cite every load-bearing claim.** Every quantitative claim, quoted statement, and "the code does X" assertion needs a specific, clickable source: a **commit-pinned** GitHub file+line permalink, a PR/issue/commit link, or a real Slack message permalink. Follow `references/citations.md` exactly — including its warning that a stale local clone yields wrong line numbers, so verify each line at the pinned commit (`git grep -n <anchor> <sha> -- <path>`). Bare `file:line` strings, `#channel` names, or "per Slack" do not count. Inline or a bottom "Key source references" section (or both) is fine; absent is not.
 - **No numbered section scheme** (teamspace rule). Use descriptive `##` headers, never a "05/10/20/30" or "1./2./3." section numbering.
 - **Do not add arbitrary blank lines — no `<empty-block/>` padding.** Notion already renders correct spacing between blocks; inserting `<empty-block/>` before/after headers, around tables, or between paragraphs produces visibly bloated pages. Write blocks back to back. Reserve `<empty-block/>` for the rare case where a genuinely empty visual line is the intent, not as separator hygiene.
 - Lead with a bottom-line callout / TL;DR so a skimming reader gets the answer immediately.

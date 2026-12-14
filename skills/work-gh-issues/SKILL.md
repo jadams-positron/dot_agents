@@ -170,7 +170,7 @@ Apply `change-control`. A singleton uses standalone `work-issue` as its sole roo
    issues bottom-to-tip. For each child it uses `gh stack add <child-branch>` and
    runs delegated `work-issue`: implement the bounded unit, run focused checks, leave one signed commit, and return without dispatch, broad review, push, PR, or CI.
 3. Runs `gh stack rebase` and the affected local verification gates before
-   freezing any review target. It then runs one risk-appropriate aggregate review before submission and repairs only blocking or coupled findings within two total repair rounds. It requires a clean worktree,
+   freezing any review target. It then runs one risk-appropriate aggregate review before submission and repairs only blocking or coupled findings. It requires a clean worktree,
    freezes edits, fetches the default
    base, and records the default-base ref, full tip, merge-base, stack-tip and
    tree OIDs, ordered stack OIDs and bounds, plus the exact binary diff and
@@ -191,7 +191,7 @@ Apply `change-control`. A singleton uses standalone `work-issue` as its sole roo
    `--require-live-evidence`. It writes and validates a separate body file for
    every member, then runs `gh stack submit --auto` without another rebase.
    No amend, rebase, sync, or content-changing command may occur between the
-   final aggregate review snapshot and submission. If a material code change is required, consume a repair round and rerun only the affected checks and review concerns before submission.
+   final aggregate review snapshot and submission. If a material code change is required, make it and rerun only the affected checks and review concerns before submission.
    After submission it applies those bodies and corrects every PR's title,
    assignee, labels, `Closes #<issue>` metadata, and base; no body is reused
    across stack members.
@@ -202,13 +202,16 @@ Apply `change-control`. A singleton uses standalone `work-issue` as its sole roo
    `gh stack rebase --upstack` and `gh stack sync`, which cascade-rebases and
    atomically pushes the chain with leases. It then refreshes expected SHAs and
    rechecks every descendant's mergeability and checks.
-6. Handles CI and Bugbot bottom-to-tip within the same two-round budget. Only blocking or coupled fixes enter an issue commit, followed by stack rebase and sync. A material code amendment reruns affected checks and review concerns; a history-only rebase verifies the target without restarting every review. It
+6. Handles CI and Bugbot bottom-to-tip. Only blocking or coupled fixes enter an issue commit, followed by stack rebase and sync. A material code amendment reruns affected checks and review concerns; a history-only rebase verifies the target without restarting every review. It
    reruns `pr-description` for every affected PR against its final immediate
    base and head. Before each rewrite it fetches the live body and preserves any
    Bugbot summary appended at the end byte-for-byte, using that snapshot as the
    validator's `--existing-body`; it removes other generated attribution. No PR
    becomes ready until the latest SHA of every affected descendant is green.
 7. Never merges and never adds AI attribution.
+
+Stop and hand back when repeated attempts make no progress and there is no
+new hypothesis; an explicit user limit is a hard stop.
 
 If a worker discovers that another session or checkout moved a stack branch,
 it stops before pushing, records the observed and expected SHAs, and hands the

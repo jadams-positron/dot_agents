@@ -26,7 +26,7 @@ catalog is a migration gate — it is not done until every hit is tested or expl
 - A Go/runtime/framework version bump whose release notes changed behavior (loop var, time, GC of finalizers).
 - As a gate invoked from `migration-plan-and-discipline` alongside `test-census-parity`.
 - Hand off to `differential-golden-harness` when a delta is best pinned by diffing old-vs-new OUTPUT over a corpus rather than a unit assertion.
-- Use `fix-all` to write the pinning tests at scale, and `test-census-parity` to prove no source test was silently dropped.
+- Use `test-census-parity` to prove no source test was silently dropped.
 - NOT for pure additions/refactors within one language+version (no cross-semantics boundary), and not a substitute for a full test suite — it targets the delta surface only.
 
 ## Workflow
