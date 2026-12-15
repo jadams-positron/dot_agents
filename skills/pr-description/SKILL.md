@@ -45,10 +45,10 @@ workflow may do that only after its remaining review, CI, and repair gates.
 
 ## Write the body
 
-Write for a reviewer who has not seen the work. Keep the body to about 150–250
-words, not counting transcripts, examples, trailers, or a preserved Bugbot block.
-The body of positron-ai/mcc #1178 (`gh pr view 1178 -R positron-ai/mcc`) is the
-model.
+Write for a reviewer who has not seen the work. Keep the body short enough to
+read in one pass: say what the reviewer needs to judge the change, and no more.
+The body of positron-ai/mcc #1178 (`gh pr view 1178 -R positron-ai/mcc`) is one
+illustration of the shape below; follow the shape, not its topic or length.
 
 Use this shape, in this order:
 
@@ -62,7 +62,7 @@ Use this shape, in this order:
 3. **`## What's open`.** One line per real item, each with its reason or linked
    issue: deferred work, a known limit, or what only a deploy or live check can
    show. Omit the section when nothing is open.
-4. **`## Testing`.** Three to five lines on what is proven: each exact command
+4. **`## Testing`.** What is proven, one line per exact command
    or CI run, with the behavior it covers when the name does not say. Say
    `Not run` with the reason for any material gap. Never paste logs.
 
@@ -163,12 +163,12 @@ Read the body as a reviewer who has not seen the work, and fix anything that fai
 - The first paragraph says why, with no heading above it.
 - `What changes:` lists outcomes, not files or functions.
 - No section could be a link instead.
-- About 150–250 words, not counting code blocks, transcripts, trailers, or a preserved Bugbot block.
+- A reviewer can read it in one pass; code blocks, transcripts, trailers and a preserved Bugbot block don't count against that.
 - No label the reader never saw, and every new term is explained.
 - No hard-wrapped paragraph or list item.
 - Nothing stale, struck through, or marked "update".
 - Each open item is really open, on one line with its reason.
-- `## Testing` has three to five lines of exact commands or runs.
+- `## Testing` has one line per exact command or run.
 - No comment repeats or contradicts the description.
 
 This check rewrites prose only; it never repairs code, adds claims, or restarts caller gates.
