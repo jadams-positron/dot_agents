@@ -15,7 +15,7 @@ Use **delegated mode** only when an outer workflow names itself as root. Read th
 
 ## Authorization
 
-Standalone invocation authorizes assigning `@me`, setting an unambiguous delivery project to `In Progress`, issue-branch commits, explicit-refspec pushes, a draft PR, ready state, and in-thread replies to review comments. It does not authorize merge, invented metadata, another repository, expanded scope, deleted work, or shared-history force pushes.
+Standalone invocation authorizes assigning `@me`, setting an unambiguous delivery project to `In Progress`, issue-branch commits, explicit-refspec pushes, a draft PR, and in-thread replies to review comments. It does not authorize ready state, merge, invented metadata, another repository, expanded scope, deleted work, or shared-history force pushes.
 
 ## 1. Read, claim, and establish scope
 
@@ -65,4 +65,4 @@ Classify before editing. Continue fixing blocking or coupled failures/findings, 
 
 ## 8. Handoff
 
-Verify base ancestry, clean worktree, green latest SHA, and no blocking findings. Preserve the tree during any required history cleanup and use an explicit lease. Mark ready. Report PR/base/SHA, risk, expected versus actual surface, repair rounds, gates, dispositions, explicit user limits, genuine blockers, issue hygiene, and open decisions. Never merge.
+Verify base ancestry, clean worktree, green latest SHA, and no blocking findings. Preserve the tree during any required history cleanup and use an explicit lease. Leave the PR in draft: the human marks it ready. Report PR/base/SHA, risk, expected versus actual surface, repair rounds, gates, dispositions, explicit user limits, genuine blockers, issue hygiene, and open decisions. Never merge.
